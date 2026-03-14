@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} — My Blog{% endblock %}
+
+{% block content %}
+<main>
+  <a href="{{ url_for('index') }}" class="read-more" style="display:inline-flex;margin-bottom:2rem;flex-direction:row-reverse;gap:.4rem;">
+    <span style="transform:scaleX(-1)">→</span> Back to all posts
+  </a>
+
+  <article class="post-full">
+    <h1 class="post-full-title">{{ post.title }}</h1>
+    <div class="post-full-meta">Published on {{ post.created_at[:10] }}</div>
+    <div class="post-full-body">
+      {% for paragraph in post.content.split('\n') %}
+        {% if paragraph.strip() %}
+          <p>{{ paragraph }}</p>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </article>
+
+  <!-- Share box -->
+  <div class="share-box">
+    <h3>Share this post</h3>
+    <p class="text-muted" style="font-size:.88rem;margin-bottom:.75rem;">Send this post to a friend via email.</p>
+    <form method="POST">
+      <div class="share-form">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Friend's email" required>
+        <button type="submit" class="btn btn-primary">Send ✉</button>
+      </div>
+    </form>
+  </div>
+</main>
+{% endblock %}

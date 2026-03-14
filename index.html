@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Home — My Blog{% endblock %}
+
+{% block content %}
+<main>
+  <div class="page-header">
+    <h1>All Posts</h1>
+    <p>Thoughts, tutorials, and notes on Flask development.</p>
+  </div>
+
+  {% if posts %}
+    <div class="posts-grid">
+      {% for post in posts %}
+        <article class="post-card">
+          <div>
+            <div class="post-card-meta">{{ post.created_at[:10] }}</div>
+            <h2><a href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.title }}</a></h2>
+            <p class="post-card-excerpt">{{ post.content[:180] }}{% if post.content|length > 180 %}…{% endif %}</p>
+            <a href="{{ url_for('post_detail', post_id=post.id) }}" class="read-more">Read more</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>No posts yet. Check back soon!</p>
+      {% if session.get('admin') %}
+        <a href="{{ url_for('admin_create') }}" class="btn btn-primary">Write First Post</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</main>
+{% endblock %}

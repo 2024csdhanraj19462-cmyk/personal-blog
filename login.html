@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Admin Login{% endblock %}
+
+{% block content %}
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="lock-icon">🔐</div>
+    <h1>Admin Panel</h1>
+    <p>Enter your password to continue.</p>
+    <form method="POST">
+      <div class="form-group" style="text-align:left">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required autofocus>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem">
+        Log In →
+      </button>
+    </form>
+    <p style="margin-top:1.25rem;font-size:.78rem;color:var(--ink-muted)">
+      <a href="{{ url_for('index') }}">← Back to blog</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

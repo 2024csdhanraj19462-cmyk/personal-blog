@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}New Post — Admin{% endblock %}
+
+{% block content %}
+<main>
+  <div class="page-header">
+    <h1>New Post</h1>
+    <p>Fill in the details below and hit publish.</p>
+  </div>
+
+  <div class="form-card">
+    <form method="POST">
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" maxlength="100"
+               placeholder="A great title…" required
+               value="{{ request.form.get('title', '') }}">
+        <p class="form-hint">Max 100 characters.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="content">Content</label>
+        <textarea id="content" name="content" minlength="10"
+                  placeholder="Write your post here…" required>{{ request.form.get('content', '') }}</textarea>
+        <p class="form-hint">Min 10 characters. Separate paragraphs with a blank line.</p>
+      </div>
+
+      <div class="form-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="published" name="published"
+                 {% if request.form.get('published', 'on') == 'on' %}checked{% endif %}>
+          <label for="published">Publish immediately</label>
+        </div>
+        <p class="form-hint">Uncheck to save as draft.</p>
+      </div>
+
+      <div class="flex gap-1 mt-2">
+        <button type="submit" class="btn btn-primary">Publish Post</button>
+        <a href="{{ url_for('admin_list') }}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</main>
+{% endblock %}
